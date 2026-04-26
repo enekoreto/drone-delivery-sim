@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        working-directory: backend/python_orchestrator
+        run: pip install -r requirements-px4.txt
+      - name: Run Python tests
+        working-directory: backend/python_orchestrator
+        run: PYTHONPATH=. pytest tests
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust tests
+        working-directory: safety/rust_safety_gateway
+        run: cargo test
+
+  cpp-skeleton:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check ROS 2 skeleton without requiring ROS 2
+        run: |
+          test -f ros2/cpp_mission_node/CMakeLists.txt
+          test -f ros2/cpp_mission_node/package.xml
+          grep -R "TODO:.*uXRCE-DDS" ros2/cpp_mission_node docs
+          grep -R "TODO:.*VehicleCommand" ros2/cpp_mission_node

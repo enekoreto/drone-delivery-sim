@@ -1,0 +1,15 @@
+services:
+  python-orchestrator:
+    build:
+      context: ./backend/python_orchestrator
+    env_file:
+      - .env.example
+    environment:
+      ADAPTER_MODE: ${ADAPTER_MODE:-px4}
+      MAVSDK_SYSTEM_ADDRESS: ${MAVSDK_SYSTEM_ADDRESS:-udp://:14540}
+    ports:
+      - "8000:8000"
+      - "14540:14540/udp"
+    volumes:
+      - ./backend/python_orchestrator/app:/app/app:ro
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload

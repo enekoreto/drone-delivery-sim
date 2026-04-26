@@ -1,0 +1,15 @@
+[package]
+name = "rust_safety_gateway"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "rust_safety_gateway"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rust-safety-gateway"
+path = "src/main.rs"
+
+[dependencies]
